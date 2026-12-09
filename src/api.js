@@ -1,13 +1,7 @@
-const codespaceApi = () => {
-  const host = window.location.hostname;
-  if (host.endsWith('.app.github.dev')) {
-    return `https://${host.replace(/-\d+\.app\.github\.dev$/, '-8000.app.github.dev')}`;
-  }
-  return 'http://localhost:8000';
-};
-const API = window.location.hostname.endsWith('.app.github.dev')
-  ? codespaceApi()
-  : (import.meta.env.VITE_API_URL || codespaceApi());
+// In Codespaces, use Vite's same-origin proxy to avoid cross-port browser/CORS issues.
+const API = import.meta.env.VITE_API_URL || (
+  window.location.hostname.endsWith('.app.github.dev') ? '' : 'http://localhost:8000'
+);
 async function request(path, options={}) {
   let response;
   try {
