@@ -14,7 +14,8 @@ function App(){
  const [parcel,setParcel]=useState(emptyParcel),[pickup,setPickup]=useState({merchant_name:'',address:'',requested_date:'',time_window:'',assigned_hub_id:'',notes:''});
  const [transfer,setTransfer]=useState({reference:'',origin_hub_id:'',destination_hub_id:'',priority:'NORMAL',requested_departure:''});
  const [scanHub,setScanHub]=useState(''),[receiptId,setReceiptId]=useState(''),[barcode,setBarcode]=useState(''),[scanNotes,setScanNotes]=useState('');
- const [trackCode,setTrackCode]=useState(''),[trackEvents,setTrackEvents]=useState([]);\n const [delivery,setDelivery]=useState({parcel_id:'',driver_name:'',result:'DELIVERED',recipient_name:'',confirmation_code:'',photo_url:'',failure_reason:''});
+ const [trackCode,setTrackCode]=useState(''),[trackEvents,setTrackEvents]=useState([]);
+ const [delivery,setDelivery]=useState({parcel_id:'',driver_name:'',result:'DELIVERED',recipient_name:'',confirmation_code:'',photo_url:'',failure_reason:''});
  const [mobileOpen,setMobileOpen]=useState(false),[apiOnline,setApiOnline]=useState(false);
  async function load(){
   try{
@@ -39,7 +40,8 @@ function App(){
  async function createTransfer(e){e.preventDefault();await submit(()=>api.createTransfer({...transfer,requested_departure:transfer.requested_departure?new Date(transfer.requested_departure).toISOString():null}));}
  async function startReceipt(){await submit(async()=>{const r=await api.createReceipt(scanHub);setReceiptId(r.id);setNotice('Réception ouverte. Tu peux scanner les colis.');});}
  async function doScan(e){e.preventDefault();await submit(()=>api.scan(receiptId,barcode,'CONFORME',scanNotes));setBarcode('');setScanNotes('');}
- async function searchTracking(e){e.preventDefault();try{const p=parcels.find(x=>x.barcode===trackCode);if(!p)throw new Error('Code-barres non trouvé.');setTrackEvents(await api.tracking(p.id));}catch(e){setError(e.message);}}\n async function registerDelivery(e){e.preventDefault();const selected=parcels.find(p=>p.id===delivery.parcel_id);if(!selected){setError('Sélectionne un colis valide.');return;}await submit(()=>api.createAttempt({...delivery, failure_reason:delivery.result==='FAILED'?delivery.failure_reason:''}));setDelivery({parcel_id:'',driver_name:'',result:'DELIVERED',recipient_name:'',confirmation_code:'',photo_url:'',failure_reason:''});setTrackCode(selected.barcode);setTrackEvents(await api.tracking(selected.id));}
+ async function searchTracking(e){e.preventDefault();try{const p=parcels.find(x=>x.barcode===trackCode);if(!p)throw new Error('Code-barres non trouvé.');setTrackEvents(await api.tracking(p.id));}catch(e){setError(e.message);}}
+ async function registerDelivery(e){e.preventDefault();const selected=parcels.find(p=>p.id===delivery.parcel_id);if(!selected){setError('Sélectionne un colis valide.');return;}await submit(()=>api.createAttempt({...delivery, failure_reason:delivery.result==='FAILED'?delivery.failure_reason:''}));setDelivery({parcel_id:'',driver_name:'',result:'DELIVERED',recipient_name:'',confirmation_code:'',photo_url:'',failure_reason:''});setTrackCode(selected.barcode);setTrackEvents(await api.tracking(selected.id));}
  const title=labels[active];
  return <div className="app-shell">
   <aside className="sidebar">
