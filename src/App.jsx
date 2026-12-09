@@ -20,8 +20,8 @@ function App(){
  async function load(){
   try{
    await api.health();
-   const [h,p,pk,t,d]=await Promise.all([api.hubs(),api.parcels(),api.pickups(),api.transfers(),api.dashboard()]);
-   setHubs(h);setParcels(p);setPickups(pk);setTransfers(t);setStats(d);setApiOnline(true);setError('');
+   const [h,p,pk,t,a,d]=await Promise.all([api.hubs(),api.parcels(),api.pickups(),api.transfers(),api.attempts(),api.dashboard()]);
+   setHubs(h);setParcels(p);setPickups(pk);setTransfers(t);setAttempts(a);setStats(d);setApiOnline(true);setError('');
   }catch(e){
    setApiOnline(false);
    setError(e.message || 'Connexion API impossible. Vérifie le backend FastAPI et le port 8000.');
