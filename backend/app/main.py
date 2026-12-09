@@ -5,7 +5,7 @@ from .database import Base,engine,get_db
 from . import models,schemas
 Base.metadata.create_all(bind=engine)
 app=FastAPI(title='SmartParcel TMS API',version='0.1.0',description='API du module Messagerie.')
-app.add_middleware(CORSMiddleware,allow_origins=['http://localhost:5173'],allow_credentials=True,allow_methods=['*'],allow_headers=['*'])
+app.add_middleware(CORSMiddleware,allow_origins=['http://localhost:5173'],allow_origin_regex=r'https://.*\.app\.github\.dev',allow_credentials=True,allow_methods=['*'],allow_headers=['*'])
 # Initialisation du réseau de démonstration défini dans l'architecture.
 def seed_hubs():
  db=next(get_db())
