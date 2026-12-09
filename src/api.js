@@ -1,7 +1,7 @@
 const codespaceApi = () => {
   const host = window.location.hostname;
   if (host.endsWith('.app.github.dev')) {
-    return `https://${host.replace(/-\\d+\\.app\\.github\\.dev$/, '-8000.app.github.dev')}`;
+    return `https://${host.replace(/-\d+\.app\.github\.dev$/, '-8000.app.github.dev')}`;
   }
   return 'http://localhost:8000';
 };
