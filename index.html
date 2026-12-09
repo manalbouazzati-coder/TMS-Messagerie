@@ -6,9 +6,35 @@
     <meta name="theme-color" content="#101b33" />
     <meta name="description" content="Interface de pilotage TMS Messagerie" />
     <title>TMS Messagerie | SmartParcel</title>
+    <style>
+      body { margin: 0; font-family: Arial, sans-serif; }
+      #root:empty { min-height: 100vh; display: grid; place-items: center; color: #30364b; }
+      #startup-message { padding: 24px; text-align: center; }
+      #startup-error { margin: 24px; padding: 18px; border: 1px solid #e7a5a5; border-radius: 10px; background: #fff1f1; color: #7d2020; white-space: pre-wrap; overflow-wrap: anywhere; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div id="startup-message">SmartParcel — chargement de l’application…</div></div>
+    <script>
+      window.addEventListener('error', function (event) {
+        var root = document.getElementById('root');
+        if (!root) return;
+        var box = document.createElement('pre');
+        box.id = 'startup-error';
+        box.textContent = 'Erreur JavaScript : ' + (event.message || 'Erreur inconnue') +
+          (event.filename ? '\\nFichier : ' + event.filename : '') +
+          (event.lineno ? '\\nLigne : ' + event.lineno : '');
+        root.replaceChildren(box);
+      });
+      window.addEventListener('unhandledrejection', function (event) {
+        var root = document.getElementById('root');
+        if (!root) return;
+        var box = document.createElement('pre');
+        box.id = 'startup-error';
+        box.textContent = 'Erreur de démarrage : ' + String(event.reason || 'Promesse rejetée');
+        root.replaceChildren(box);
+      });
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
