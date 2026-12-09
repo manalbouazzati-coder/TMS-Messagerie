@@ -17,8 +17,14 @@ function App(){
  const [trackCode,setTrackCode]=useState(''),[trackEvents,setTrackEvents]=useState([]);
  const [mobileOpen,setMobileOpen]=useState(false),[apiOnline,setApiOnline]=useState(false);
  async function load(){
-  try{const [h,p,pk,t,d]=await Promise.all([api.hubs(),api.parcels(),api.pickups(),api.transfers(),api.dashboard()]);setHubs(h);setParcels(p);setPickups(pk);setTransfers(t);setStats(d);setApiOnline(true);setError('');}
-  catch(e){setApiOnline(false);setError('API non connectée. Lance le backend FastAPI pour activer les opérations.');}
+  try{
+   await api.health();
+   const [h,p,pk,t,d]=await Promise.all([api.hubs(),api.parcels(),api.pickups(),api.transfers(),api.dashboard()]);
+   setHubs(h);setParcels(p);setPickups(pk);setTransfers(t);setStats(d);setApiOnline(true);setError('');
+  }catch(e){
+   setApiOnline(false);
+   setError(e.message || 'Connexion API impossible. Vérifie le backend FastAPI et le port 8000.');
+  }
  }
  useEffect(()=>{load()},[]);
  const filtered=useMemo(()=>parcels.filter(p=>(p.barcode+' '+p.status).toLowerCase().includes(query.toLowerCase())),[parcels,query]);
