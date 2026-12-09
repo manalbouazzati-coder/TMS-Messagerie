@@ -1,40 +1,62 @@
-# TMS Messagerie — SmartParcel
+# SmartParcel — TMS Messagerie
 
-Interface frontend de démonstration pour le pilotage des opérations de messagerie.
+Application de gestion des opérations de messagerie e-commerce, construite à partir des processus métier Draw.io et de l'architecture fonctionnelle fournis.
 
-## Démarrer le projet
+## Structure
+- frontend : React + Vite (interface, formulaires et client API)
+- backend : FastAPI + SQLAlchemy
+- base de données : SQLite par défaut ; PostgreSQL configurable
+- docs : synthèse des 10 processus et documentation API
 
-Prérequis : Node.js (version 18 ou supérieure) et npm.
+## Démarrage du frontend
+Prérequis : Node.js 18+ et npm.
 
-```bash
-npm install
-npm run dev
-```
+    npm install
+    npm run dev
 
-Ouvrir ensuite l'adresse locale indiquée par Vite (généralement http://localhost:5173).
+Vite ouvre l'application sur http://localhost:5173.
 
-Pour vérifier la compilation :
+## Démarrage du backend
+Dans un deuxième terminal :
 
-```bash
-npm run build
-```
+    cd backend
+    python -m venv .venv
+    # Windows : .venv\Scripts\activate
+    # macOS/Linux : source .venv/bin/activate
+    pip install -r requirements.txt
+    uvicorn app.main:app --reload
 
-## Périmètre fonctionnel
+API : http://localhost:8000  
+Documentation interactive : http://localhost:8000/docs
 
-La navigation reprend les processus du fichier Draw.io :
-1. Vue globale / tableau de bord
-2. Commande et création colis
-3. Planification des tournées
-4. Ramassage
-5. Réception et tri au hub
-6. Convoyage entre hubs
-7. Livraison et points relais
-8. Échecs et retours
-9. Contrats sous-traitants
-10. Paiement et reversement
+Le backend initialise les hubs Casablanca, Fès et Marrakech au premier démarrage. SQLite est utilisé par défaut. Pour PostgreSQL, définir DATABASE_URL (voir backend/.env.example).
 
-Le tableau de bord et les écrans de navigation constituent une première maquette frontend. Les chiffres affichés sont fictifs et servent uniquement à illustrer l'interface. Aucune API, base de données, authentification ou donnée temps réel n'est encore connectée.
+## Fonctions P1 déjà amorcées
+- Référentiel des hubs
+- Création d'expédition et de colis avec code-barres unique
+- Demandes de collecte
+- Ouverture d'une réception et scan des colis
+- Ordres de transfert inter-hubs
+- Tentatives de livraison et preuve de livraison
+- Historique des événements de tracking
+- Tableau de bord alimenté par l'API
 
-## Architecture cible
+## Processus métier
+La navigation suit les 10 diagrammes :
+0. Vue globale
+1. Commande et création colis
+2. Planification des tournées
+3. Ramassage
+4. Réception et tri au hub
+5. Convoyage entre hubs
+6. Livraison et points relais
+7. Échecs et retours
+8. Contrats sous-traitants
+9. Paiement et reversement
 
-Le module Messagerie suit le parcours physique des colis et leur traçabilité. Les opérations d'affectation des véhicules, chauffeurs, voyages et tournées devront être intégrées avec le périmètre Exploitation transport. Les règles de facturation, COD et reversement relèvent de l'intégration Finance.
+La synthèse est dans docs/PROCESSUS.md. Les règles et priorités P1/P2/P3 sont décrites dans le PDF d'architecture d'origine.
+
+## État du projet et limites
+C'est une première version de développement, pas un logiciel prêt pour la production. Les modules de planification avancée, gestion des contrats, finance, incidents/retours détaillés, authentification et rôles, tests automatisés, migrations, stockage sécurisé des preuves et intégrations externes restent à développer. Les données réelles ne sont pas fournies par cette version.
+
+Les documents originaux Draw.io et PDF doivent être conservés dans docs/sources/. Ils ne sont pas encore présents dans le dépôt : la synthèse documentaire ne les remplace pas.
