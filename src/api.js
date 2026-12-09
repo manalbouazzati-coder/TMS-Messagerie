@@ -1,4 +1,11 @@
-const API = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const codespaceApi = () => {
+  const host = window.location.hostname;
+  if (host.endsWith('.app.github.dev')) {
+    return `https://${host.replace(/-\\d+\\.app\\.github\\.dev$/, '-8000.app.github.dev')}`;
+  }
+  return 'http://localhost:8000';
+};
+const API = import.meta.env.VITE_API_URL || codespaceApi();
 async function request(path, options={}) {
   const response = await fetch(API + path, {
     headers: { 'Content-Type':'application/json', ...(options.headers||{}) },
