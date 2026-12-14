@@ -41,11 +41,11 @@ CREATE TABLE IF NOT EXISTS permissions (
   label varchar(160) NOT NULL
 );
 CREATE TABLE IF NOT EXISTS user_roles (
+  id varchar(36) PRIMARY KEY DEFAULT gen_random_uuid()::text,
   user_id varchar(36) NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   role_id varchar(36) NOT NULL REFERENCES roles(id) ON DELETE CASCADE,
   hub_id varchar(36) REFERENCES hubs(id),
-  partner_id varchar(36),
-  PRIMARY KEY(user_id, role_id, hub_id)
+  partner_id varchar(36)
 );
 CREATE TABLE IF NOT EXISTS role_permissions (
   role_id varchar(36) NOT NULL REFERENCES roles(id) ON DELETE CASCADE,
@@ -652,6 +652,7 @@ CREATE TABLE IF NOT EXISTS recommendations (
 );
 
 -- Indexes for common search, tracking, operational and analytical screens.
+CREATE UNIQUE INDEX IF NOT EXISTS ux_user_roles_scope ON user_roles(user_id,role_id,COALESCE(hub_id,''),COALESCE(partner_id,''));
 CREATE INDEX IF NOT EXISTS ix_parcels_status ON parcels(status);
 CREATE INDEX IF NOT EXISTS ix_shipments_merchant ON shipments(merchant_id);
 CREATE INDEX IF NOT EXISTS ix_tracking_parcel_time ON tracking_events(parcel_id,event_time DESC);
