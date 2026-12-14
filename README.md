@@ -43,16 +43,35 @@ Frontend : http://localhost:5173
 Les hubs Casablanca, Fès et Marrakech sont initialisés automatiquement par le prototype API.
 
 ## Base de données PostgreSQL
+
 Le schéma relationnel cible est fourni dans :
 - `database/schema.sql`
 - `docs/SQL_SCHEMA.md`
 
-Pour une base PostgreSQL vide :
+### Initialisation sous Windows (méthode simple)
+
+1. Installe PostgreSQL et conserve le mot de passe du compte `postgres`.
+2. Télécharge/clône ce dépôt sur ton ordinateur.
+3. Vérifie que les commandes `psql` et `createdb` sont accessibles dans le terminal (dossier `bin` de PostgreSQL ajouté au PATH Windows).
+4. Ouvre le dossier `database` et double-clique sur `setup_windows.bat`.
+5. Saisis le mot de passe PostgreSQL si demandé.
+
+Le script crée la base `smartparcel`, puis exécute automatiquement `schema.sql`. Il est destiné à une nouvelle base : **ne le relance pas si la base `smartparcel` existe déjà**, car le schéma peut être déjà installé.
+
+### Initialisation manuelle (CMD ou PowerShell)
+
+Depuis la racine du dépôt :
 ```bash
-createdb smartparcel
-psql -U postgres -d smartparcel -f database/schema.sql
+createdb -U postgres smartparcel
+psql -v ON_ERROR_STOP=1 -U postgres -d smartparcel -f database/schema.sql
 ```
-Puis définir `DATABASE_URL=postgresql+psycopg://utilisateur:mot_de_passe@localhost:5432/smartparcel` dans l'environnement backend.
+
+Pour configurer le backend, définir la variable d'environnement :
+```text
+DATABASE_URL=postgresql+psycopg://utilisateur:mot_de_passe@localhost:5432/smartparcel
+```
+
+Remplacer `utilisateur` et `mot_de_passe` par les identifiants PostgreSQL locaux. Le schéma SQL constitue la structure cible ; le prototype API actuel n'est pas encore entièrement migré vers PostgreSQL.
 
 ## Processus documentés
 Les diagrammes fournis couvrent notamment : vue globale, compte marchand, catalogue et tarifs, devis et commande, acheminement, collecte, réception et contrôle, tri et groupage, transfert inter-hubs, livraison/COD, retours, traçabilité, interface transport, sous-traitance, finance COD et géolocalisation GPS.
