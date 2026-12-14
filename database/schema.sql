@@ -543,7 +543,6 @@ CREATE TABLE IF NOT EXISTS cash_sessions (
   variance_amount numeric(12,2),
   status varchar(20) NOT NULL DEFAULT 'OPEN',
   validated_by varchar(36) REFERENCES users(id),
-  CHECK (validated_by IS NULL OR validated_by <> (SELECT NULL::varchar))
 );
 CREATE TABLE IF NOT EXISTS cash_remittances (
   id varchar(36) PRIMARY KEY DEFAULT gen_random_uuid()::text,
