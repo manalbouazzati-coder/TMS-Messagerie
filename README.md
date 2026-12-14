@@ -1,62 +1,63 @@
-# SmartParcel — TMS Messagerie
+# SmartParcel — TMS de messagerie e-commerce
 
-Application de gestion des opérations de messagerie e-commerce, construite à partir des processus métier Draw.io et de l'architecture fonctionnelle fournis.
+Application de gestion et d'optimisation du transport de messagerie e-commerce, réalisée à partir du cahier des charges fonctionnel SmartParcel v2.0 (EHTP, 2026–2027) et des diagrammes métier 00 à 16.
 
-## Structure
-- frontend : React + Vite (interface, formulaires et client API)
-- backend : FastAPI + SQLAlchemy
-- base de données : SQLite par défaut ; PostgreSQL configurable
-- docs : synthèse des 10 processus et documentation API
+## Architecture technique
+- Frontend : React 18 + Vite
+- API : Python FastAPI
+- ORM : SQLAlchemy 2
+- Base de données : SQLite pour démarrage local ; PostgreSQL pour le schéma cible
+- Documentation API : Swagger / OpenAPI via `/docs`
 
-## Démarrage du frontend
-Prérequis : Node.js 18+ et npm.
+## Modules métier visés
+1. CORE : authentification, utilisateurs, rôles, permissions, hubs, partenaires, audit et notifications.
+2. M1 E-commerce : marchands, contrats, services, tarifs versionnés, devis, commandes, expéditions et colis.
+3. M2 Messagerie : collecte, réception, tri, groupage, transferts, livraison, preuve, échecs, retours et tracking.
+4. M3 Transport : flotte, chauffeurs, besoins, optimisation, validation des plans, voyages, GPS et sous-traitance.
+5. M4 Achats : fournisseurs, articles, stocks, demandes, commandes et réceptions.
+6. M5 Finance : factures, paiements, COD, caisses, reversements, trésorerie, budgets et coûts ABC.
+7. M6 Data : KPI, rentabilité, prévisions, scénarios, anomalies et recommandations.
 
-    npm install
-    npm run dev
+## Lancer l'application
 
-Vite ouvre l'application sur http://localhost:5173.
-
-## Démarrage du backend
-Dans un deuxième terminal :
-
-    cd backend
-    python -m venv .venv
-    # Windows : .venv\Scripts\activate
-    # macOS/Linux : source .venv/bin/activate
-    pip install -r requirements.txt
-    uvicorn app.main:app --reload
-
+### Backend
+```bash
+cd backend
+python -m venv .venv
+# Windows : .venv\\Scripts\\activate
+# macOS/Linux : source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
 API : http://localhost:8000  
-Documentation interactive : http://localhost:8000/docs
+Swagger : http://localhost:8000/docs
 
-Le backend initialise les hubs Casablanca, Fès et Marrakech au premier démarrage. SQLite est utilisé par défaut. Pour PostgreSQL, définir DATABASE_URL (voir backend/.env.example).
+### Frontend
+Dans un deuxième terminal à la racine :
+```bash
+npm install
+npm run dev
+```
+Frontend : http://localhost:5173
 
-## Fonctions P1 déjà amorcées
-- Référentiel des hubs
-- Création d'expédition et de colis avec code-barres unique
-- Demandes de collecte
-- Ouverture d'une réception et scan des colis
-- Ordres de transfert inter-hubs
-- Tentatives de livraison et preuve de livraison
-- Historique des événements de tracking
-- Tableau de bord alimenté par l'API
+Les hubs Casablanca, Fès et Marrakech sont initialisés automatiquement par le prototype API.
 
-## Processus métier
-La navigation suit les 10 diagrammes :
-0. Vue globale
-1. Commande et création colis
-2. Planification des tournées
-3. Ramassage
-4. Réception et tri au hub
-5. Convoyage entre hubs
-6. Livraison et points relais
-7. Échecs et retours
-8. Contrats sous-traitants
-9. Paiement et reversement
+## Base de données PostgreSQL
+Le schéma relationnel cible est fourni dans :
+- `database/schema.sql`
+- `docs/SQL_SCHEMA.md`
 
-La synthèse est dans docs/PROCESSUS.md. Les règles et priorités P1/P2/P3 sont décrites dans le PDF d'architecture d'origine.
+Pour une base PostgreSQL vide :
+```bash
+createdb smartparcel
+psql -U postgres -d smartparcel -f database/schema.sql
+```
+Puis définir `DATABASE_URL=postgresql+psycopg://utilisateur:mot_de_passe@localhost:5432/smartparcel` dans l'environnement backend.
 
-## État du projet et limites
-C'est une première version de développement, pas un logiciel prêt pour la production. Les modules de planification avancée, gestion des contrats, finance, incidents/retours détaillés, authentification et rôles, tests automatisés, migrations, stockage sécurisé des preuves et intégrations externes restent à développer. Les données réelles ne sont pas fournies par cette version.
+## Processus documentés
+Les diagrammes fournis couvrent notamment : vue globale, compte marchand, catalogue et tarifs, devis et commande, acheminement, collecte, réception et contrôle, tri et groupage, transfert inter-hubs, livraison/COD, retours, traçabilité, interface transport, sous-traitance, finance COD et géolocalisation GPS.
 
-Les documents originaux Draw.io et PDF doivent être conservés dans docs/sources/. Ils ne sont pas encore présents dans le dépôt : la synthèse documentaire ne les remplace pas.
+## État de réalisation
+Le dépôt contient un prototype opérationnel centré sur les premiers flux de messagerie (hubs, création colis/expédition, collecte, réception/scan, transfert, tentatives de livraison, preuve et historique de tracking). Le schéma SQL décrit la cible complète des six modules. Les écrans et services métier encore non branchés, l'authentification/autorisation complète, l'optimisation réelle, les migrations Alembic, les tests et la conformité réglementaire doivent être achevés avant une mise en production.
+
+Les données de démonstration ne constituent pas des résultats réels. Les intégrations GPS, paiement, cartographie et imports de fichiers nécessitent des services et identifiants dédiés.
